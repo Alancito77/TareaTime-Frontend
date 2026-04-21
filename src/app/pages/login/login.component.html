@@ -1,0 +1,65 @@
+<div class="login-wrapper">
+    <div class="login-card">
+        <div class="card-top-accent"></div>
+
+        <div class="logo-area">
+            <div class="logo-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="8" r="4" stroke="#2355e8" stroke-width="2" />
+                    <path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke="#2355e8" stroke-width="2" />
+                </svg>
+            </div>
+            <h1 class="login-title">LOGIN</h1>
+        </div>
+
+        <form (submit)="onSubmit($event)">
+
+            <!-- USUARIO -->
+            <div class="field-group" [class.focused]="userFocused">
+                <label>Usuario:</label>
+                <div class="input-wrapper">
+                    <input
+                        type="email"
+                        placeholder="correo@gmail.com"
+                        [(ngModel)]="loginData.email"
+                        [ngModelOptions]="{ standalone: true }"
+                        (focus)="userFocused = true"
+                        (blur)="userFocused = false"
+                    />
+                </div>
+            </div>
+
+            <!-- CONTRASEÑA -->
+            <div class="field-group" [class.focused]="passFocused">
+                <label>Contraseña:</label>
+                <div class="input-wrapper">
+                    <input
+                        [type]="showPassword ? 'text' : 'password'"
+                        placeholder="••••••••"
+                        [(ngModel)]="loginData.password"
+                        [ngModelOptions]="{ standalone: true }"
+                        (focus)="passFocused = true"
+                        (blur)="passFocused = false"
+                    />
+
+                    <button type="button" class="eye-btn" (click)="togglePassword()">
+                        👁
+                    </button>
+                </div>
+            </div>
+
+            <!-- ERROR -->
+            <div class="error-msg" *ngIf="errorMsg">
+                {{ errorMsg }}
+            </div>
+
+            <!-- BOTÓN -->
+            <button type="submit" class="submit-btn">
+                {{ isLoading ? 'Cargando...' : 'Iniciar sesión' }}
+            </button>
+
+        </form>
+
+        <a href="#" class="create-account">Crear cuenta</a>
+    </div>
+</div>
