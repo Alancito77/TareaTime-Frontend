@@ -88,14 +88,14 @@
               <span class="detail-dot"></span>
               <strong>Profesor(a):</strong>&nbsp;{{ task.professor }}
             </li>
-            <li *ngIf="task.due_date">
+            <li *ngIf="task.dueDate">
               <span class="detail-dot"></span>
               <strong>Fecha de entrega:</strong>
-              <span class="date-badge">{{ task.due_date }}</span>
+              <span class="date-badge">{{ task.dueDate }}</span>
             </li>
-            <li *ngIf="task.due_time">
+            <li *ngIf="task.dueTime">
               <span class="detail-dot"></span>
-              <strong>Hora de entrega:</strong>&nbsp;{{ task.due_time }} hras
+              <strong>Hora de entrega:</strong>&nbsp;{{ task.dueTime }} hras
             </li>
           </ul>
 

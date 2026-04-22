@@ -7,11 +7,11 @@ export interface Task {
   title:       string;
   description: string;
   professor:   string;
-  due_date:    string;   
-  due_time:    string;   
-  status:      number;   
-  user_id:     number;
-  created_at?: string;
+  dueDate:     string;
+  dueTime:     string;
+  status:      number;
+  userId:      number;
+  createdAt?:  string;
 }
 
 @Injectable({
@@ -23,7 +23,23 @@ export class TaskService {
 
   constructor(private http: HttpClient) {}
 
+  // OBTENER TAREAS (Ya lo tenías, apunta al UserController)
   getTasks(userId: number): Observable<Task[]> {
     return this.http.get<Task[]>(`${this.baseUrl}/inicio/usuario/${userId}/tareas`);
+  }
+
+  // ELIMINAR TAREA (Nuevo, apunta al TaskController)
+  deleteTask(id: number): Observable<void> {
+    // La URL final será: http://localhost:8080/tasks/5
+    return this.http.delete<void>(`${this.baseUrl}/tasks/${id}`);
+  }
+ // 3. Actualizar tarea (PUT)
+  updateTask(id: number, taskData: Partial<Task>): Observable<Task> {
+    return this.http.put<Task>(`${this.baseUrl}/tasks/${id}`, taskData);
+  }
+
+  // 4. Obtener una sola tarea
+  getTaskById(id: number): Observable<Task> {
+    return this.http.get<Task>(`${this.baseUrl}/tasks/${id}`);
   }
 }

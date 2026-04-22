@@ -35,7 +35,7 @@ export class LoginComponent {
   }
 
   onSubmit(event: Event) {
-    event.preventDefault(); 
+    event.preventDefault();
 
     console.log('DATA:', this.loginData); // DEBUG
 
