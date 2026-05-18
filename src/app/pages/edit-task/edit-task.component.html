@@ -1,0 +1,51 @@
+<div class="page-container">
+  <header class="header">
+    <button class="back-btn" (click)="goBack()">&#10094;</button>
+    <h2>Editar tarea</h2>
+  </header>
+
+  <main class="content">
+
+    <!-- Spinner mientras carga los datos -->
+    <div *ngIf="isLoading" class="loading-container">
+      <div class="spinner"></div>
+      <p>Cargando datos de la tarea…</p>
+    </div>
+
+    <!-- Formulario: solo se renderiza cuando los datos ya llegaron -->
+    <div class="card" *ngIf="!isLoading">
+      <h1 class="title">EDITAR TAREA</h1>
+
+      <div class="form-group">
+        <label>Titulo de la tarea:</label>
+        <input type="text" name="title" [(ngModel)]="taskData.title" placeholder="Ej. Tarea de programación">
+      </div>
+
+      <div class="form-group">
+        <label>Descripción :</label>
+        <textarea name="description" [(ngModel)]="taskData.description" rows="2" placeholder="Ej. Hacer proyecto de prog web"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Profesor:</label>
+        <input type="text" name="professor" [(ngModel)]="taskData.professor" placeholder="Ej. Baume">
+      </div>
+
+      <label class="section-label">Fecha y hora de entrega</label>
+
+      <div class="datetime-container">
+        <div class="form-group flex-1">
+          <label>Fecha:</label>
+          <input type="date" name="dueDate" [(ngModel)]="taskData.dueDate">
+        </div>
+
+        <div class="form-group flex-1">
+          <label>Hora:</label>
+          <input type="time" name="dueTime" [(ngModel)]="taskData.dueTime">
+        </div>
+      </div>
+
+      <button class="submit-btn" (click)="guardarCambios()">Editar Tarea</button>
+    </div>
+  </main>
+</div>
