@@ -19,7 +19,7 @@ export interface Task {
 })
 export class TaskService {
 
-  private baseUrl = 'http://localhost:8080';
+  private baseUrl = 'http://3.21.129.8:8080';
 
   constructor(private http: HttpClient) {}
 
